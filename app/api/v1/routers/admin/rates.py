@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, status
 
 from app.api.v1.security import get_admin_user
 from app.dependencies import RateServiceDep, get_unit_of_work
-from app.schemas.rates import CreateRateRequest, RateResponse, UpdateRateRequest
+from app.schemas.rates import RateCreateRequest, RateResponse, RateUpdateRequest
 from app.uow import UnitOfWork
 
 router = APIRouter(tags=["rates"], prefix="/admin/rates", dependencies=[Depends(get_admin_user)])
@@ -17,7 +17,7 @@ async def get_rates(uow: Annotated[UnitOfWork, Depends(get_unit_of_work)]):
 
 @router.post("", response_model=RateResponse, status_code=status.HTTP_201_CREATED)
 async def create_rate(
-    rate_body: CreateRateRequest,
+    rate_body: RateCreateRequest,
     rate_service: RateServiceDep,
 ):
     return await rate_service.create_rate(
@@ -39,7 +39,7 @@ async def get_rate_by_name(
 @router.patch("/{rate_name}", response_model=RateResponse)
 async def update_rate(
     rate_name: str,
-    rate_body: UpdateRateRequest,
+    rate_body: RateUpdateRequest,
     rate_service: RateServiceDep,
 ):
     return await rate_service.update_rate(

@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends
 
 from app.api.v1.security import get_admin_user
 from app.dependencies import ViolationTypeServiceDep, get_unit_of_work
-from app.schemas.violation_types import UpdateViolationTypeRequest, ViolationTypeResponse
+from app.schemas.violation_types import ViolationTypeResponse, ViolationTypeUpdateRequest
 from app.uow import UnitOfWork
 
 router = APIRouter(
@@ -34,7 +34,7 @@ async def get_violation_type_by_id(
 @router.patch("/{violation_type_id}", response_model=ViolationTypeResponse)
 async def update_violation_type(
     violation_type_id: UUID,
-    violation_type_body: UpdateViolationTypeRequest,
+    violation_type_body: ViolationTypeUpdateRequest,
     violation_service: ViolationTypeServiceDep,
 ):
     return await violation_service.update_violation_type(

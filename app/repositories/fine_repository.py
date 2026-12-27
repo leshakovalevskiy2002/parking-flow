@@ -6,7 +6,7 @@ from sqlalchemy import ColumnElement, UnaryExpression, func, select
 from app.models import Fine
 
 
-class FinesRepository:
+class FineRepository:
     def __init__(self, session):
         self.session = session
 

@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, Query
 
 from app.api.v1.security import get_current_active_user
 from app.core.enums import ParkingSessionStatus
-from app.dependencies import ParkingSessionsServiceDep
+from app.dependencies import ParkingSessionServiceDep
 from app.models import User
 from app.schemas.parking_sessions import (
     ParkingSessionCheckInRequest,
@@ -22,7 +22,7 @@ router = APIRouter(tags=["parking_sessions"], prefix="/parking_sessions")
 async def check_in(
     check_in_body: ParkingSessionCheckInRequest,
     user: Annotated[User, Depends(get_current_active_user)],
-    parking_sessions_service: ParkingSessionsServiceDep,
+    parking_sessions_service: ParkingSessionServiceDep,
 ):
     return await parking_sessions_service.check_in(
         user=user, car_number=check_in_body.car_number, rate_name=check_in_body.rate_name
@@ -33,7 +33,7 @@ async def check_in(
 async def check_out(
     check_out_body: ParkingSessionCheckOutRequest,
     _: Annotated[User, Depends(get_current_active_user)],
-    parking_sessions_service: ParkingSessionsServiceDep,
+    parking_sessions_service: ParkingSessionServiceDep,
 ):
     return await parking_sessions_service.check_out(check_out_body.car_number)
 
@@ -41,7 +41,7 @@ async def check_out(
 @router.get("", response_model=ParkingSessionListResponse)
 async def get_parking_sessions(
     current_user: Annotated[User, Depends(get_current_active_user)],
-    parking_sessions_service: ParkingSessionsServiceDep,
+    parking_sessions_service: ParkingSessionServiceDep,
     session_status: ParkingSessionStatus | None = None,
     car_number: str | None = Query(None, max_length=16),
     from_date: datetime | None = None,

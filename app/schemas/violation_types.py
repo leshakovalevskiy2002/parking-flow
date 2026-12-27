@@ -15,7 +15,7 @@ class ViolationTypeResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-class UpdateViolationTypeRequest(BaseModel):
+class ViolationTypeUpdateRequest(BaseModel):
     reason: Annotated[str, Field(min_length=1)] | None = None
     amount: Annotated[Decimal, Field(gt=0)] | None = None
 

@@ -2,12 +2,12 @@ from typing import Self
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from app.repositories.fines import FinesRepository
-from app.repositories.parking_places import ParkingPlaceRepository
-from app.repositories.parking_sessions import ParkingSessionRepository
-from app.repositories.rates import RateRepository
-from app.repositories.users import UserRepository
-from app.repositories.violation_types import ViolationTypeRepository
+from app.repositories.fine_repository import FineRepository
+from app.repositories.parking_place_repository import ParkingPlaceRepository
+from app.repositories.parking_session_repository import ParkingSessionRepository
+from app.repositories.rate_repository import RateRepository
+from app.repositories.user_repository import UserRepository
+from app.repositories.violation_type_repository import ViolationTypeRepository
 
 
 class UnitOfWork:
@@ -22,7 +22,7 @@ class UnitOfWork:
         self.parking_places = ParkingPlaceRepository(self.session)
         self.rates = RateRepository(self.session)
         self.parking_sessions = ParkingSessionRepository(self.session)
-        self.fines = FinesRepository(self.session)
+        self.fines = FineRepository(self.session)
         self.violation_types = ViolationTypeRepository(self.session)
 
         return self

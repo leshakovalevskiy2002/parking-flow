@@ -27,14 +27,14 @@ class RateNameValidationMixin:
         return name
 
 
-class CreateRateRequest(RateNameValidationMixin, BaseModel):
+class RateCreateRequest(RateNameValidationMixin, BaseModel):
     name: Annotated[str, Field(max_length=150)]
     price_per_hour: Annotated[Decimal, Field(gt=Decimal("0.00"))]
     minimum_charge: Annotated[Decimal, Field(ge=Decimal("0.00"))]
     place_type: ParkingPlaceType = ParkingPlaceType.REGULAR
 
 
-class UpdateRateRequest(RateNameValidationMixin, BaseModel):
+class RateUpdateRequest(RateNameValidationMixin, BaseModel):
     name: Annotated[str, Field(max_length=150)] | None = None
     price_per_hour: Annotated[Decimal, Field(gt=Decimal("0.00"))] | None = None
     minimum_charge: Annotated[Decimal, Field(ge=Decimal("0.00"))] | None = None

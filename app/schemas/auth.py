@@ -13,5 +13,5 @@ class TokenData(BaseModel):
     user_id: UUID
 
 
-class RefreshRequest(BaseModel):
+class AuthRefreshRequest(BaseModel):
     refresh_token: str

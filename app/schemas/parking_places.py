@@ -27,13 +27,13 @@ class ParkingPlaceNumberValidationMixin:
         return number
 
 
-class ParkingPlaceRequest(ParkingPlaceNumberValidationMixin, BaseModel):
+class ParkingPlaceCreateRequest(ParkingPlaceNumberValidationMixin, BaseModel):
     number: Annotated[str, Field(max_length=12)]
     type: ParkingPlaceType = ParkingPlaceType.REGULAR
     status: ParkingPlaceStatus = ParkingPlaceStatus.FREE
 
 
-class UpdateParkingPlaceRequest(ParkingPlaceNumberValidationMixin, BaseModel):
+class ParkingPlaceUpdateRequest(ParkingPlaceNumberValidationMixin, BaseModel):
     number: Annotated[str, Field(max_length=12)] | None = None
     type: ParkingPlaceType | None = None
     status: ParkingPlaceStatus | None = None

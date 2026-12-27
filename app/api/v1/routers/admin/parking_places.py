@@ -5,9 +5,9 @@ from fastapi import APIRouter, Depends, status
 from app.api.v1.security import get_admin_user
 from app.dependencies import ParkingPlaceServiceDep, get_unit_of_work
 from app.schemas.parking_places import (
-    ParkingPlaceRequest,
+    ParkingPlaceCreateRequest,
     ParkingPlaceResponse,
-    UpdateParkingPlaceRequest,
+    ParkingPlaceUpdateRequest,
 )
 from app.uow import UnitOfWork
 
@@ -23,7 +23,7 @@ async def get_parking_places(uow: Annotated[UnitOfWork, Depends(get_unit_of_work
 
 @router.post("", response_model=ParkingPlaceResponse, status_code=status.HTTP_201_CREATED)
 async def create_parking_place(
-    parking_place_body: ParkingPlaceRequest,
+    parking_place_body: ParkingPlaceCreateRequest,
     parking_place_service: ParkingPlaceServiceDep,
 ):
     return await parking_place_service.create_parking_place(
@@ -44,7 +44,7 @@ async def get_parking_place_by_number(
 @router.patch("/{place_number}", response_model=ParkingPlaceResponse)
 async def update_parking_place(
     place_number: str,
-    parking_place_body: UpdateParkingPlaceRequest,
+    parking_place_body: ParkingPlaceUpdateRequest,
     parking_place_service: ParkingPlaceServiceDep,
 ):
     return await parking_place_service.update_parking_place(

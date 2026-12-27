@@ -11,7 +11,7 @@ from app.models import Fine, User
 from app.uow import UnitOfWork
 
 
-class FinesService:
+class FineService:
     def __init__(self, uow: UnitOfWork) -> None:
         self.uow = uow
 

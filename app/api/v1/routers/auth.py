@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, status
 from fastapi.security import OAuth2PasswordRequestForm
 
 from app.dependencies import AuthServiceDep
-from app.schemas.auth import RefreshRequest, TokenPair
+from app.schemas.auth import AuthRefreshRequest, TokenPair
 from app.schemas.users import UserRegisterRequest, UserResponse
 
 router = APIRouter(tags=["auth"], prefix="/auth")
@@ -28,7 +28,7 @@ async def login(
 
 @router.post("/refresh", response_model=TokenPair)
 async def refresh_token(
-    body: RefreshRequest,
+    body: AuthRefreshRequest,
     auth_service: AuthServiceDep,
 ):
     return await auth_service.refresh(refresh_token=body.refresh_token)

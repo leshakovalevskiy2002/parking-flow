@@ -16,7 +16,7 @@ from app.models import ParkingSession, User
 from app.uow import UnitOfWork
 
 
-class ParkingSessionsService:
+class ParkingSessionService:
     def __init__(self, uow: UnitOfWork):
         self.uow = uow
 

@@ -6,10 +6,10 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
 
 from app.api.v1.security import get_inspector_user
 from app.core.enums import FineStatus
-from app.dependencies import FinesServiceDep
+from app.dependencies import FineServiceDep
 from app.domain.errors import ParkingSessionError
 from app.models import User
-from app.schemas.fines import CreateFineRequest, FineListAdminResponse, FineResponse
+from app.schemas.fines import FineCreateRequest, FineListAdminResponse, FineResponse
 
 router = APIRouter(tags=["inspector", "fines"], prefix="/inspector/fines")
 
@@ -17,8 +17,8 @@ router = APIRouter(tags=["inspector", "fines"], prefix="/inspector/fines")
 @router.post("", response_model=FineResponse, status_code=status.HTTP_201_CREATED)
 async def create_fine(
     inspector: Annotated[User, Depends(get_inspector_user)],
-    fines_service: FinesServiceDep,
-    fine_request_body: CreateFineRequest,
+    fines_service: FineServiceDep,
+    fine_request_body: FineCreateRequest,
     idempotency_key: Annotated[str, Header(alias="Idempotency-Key")],
 ):
     try:
@@ -34,7 +34,7 @@ async def create_fine(
 @router.get("", response_model=FineListAdminResponse)
 async def get_fines(
     inspector: Annotated[User, Depends(get_inspector_user)],
-    fines_service: FinesServiceDep,
+    fines_service: FineServiceDep,
     car_number: str | None = Query(None, max_length=16),
     user_id: UUID | None = None,
     fine_status: FineStatus | None = None,

@@ -5,11 +5,11 @@ from fastapi import Depends
 
 from app.config.settings import async_session_maker
 from app.services.auth_service import AuthService
-from app.services.fines_service import FinesService
-from app.services.parking_places_service import ParkingPlaceService
-from app.services.parking_sessions_service import ParkingSessionsService
-from app.services.rates_service import RateService
-from app.services.violation_types_service import ViolationTypeService
+from app.services.fine_service import FineService
+from app.services.parking_place_service import ParkingPlaceService
+from app.services.parking_session_service import ParkingSessionService
+from app.services.rate_service import RateService
+from app.services.violation_type_service import ViolationTypeService
 from app.uow import UnitOfWork
 
 
@@ -34,27 +34,27 @@ async def get_rate_service(uow: Annotated[UnitOfWork, Depends(get_unit_of_work)]
     return RateService(uow)
 
 
-async def get_parking_sessions_service(
+async def get_parking_session_service(
     uow: Annotated[UnitOfWork, Depends(get_unit_of_work)],
-) -> ParkingSessionsService:
-    return ParkingSessionsService(uow)
+) -> ParkingSessionService:
+    return ParkingSessionService(uow)
 
 
-async def get_fines_service(
+async def get_fine_service(
     uow: Annotated[UnitOfWork, Depends(get_unit_of_work)],
-) -> FinesService:
-    return FinesService(uow)
+) -> FineService:
+    return FineService(uow)
 
 
-async def get_violation_types_service(
+async def get_violation_type_service(
     uow: Annotated[UnitOfWork, Depends(get_unit_of_work)],
 ) -> ViolationTypeService:
     return ViolationTypeService(uow)
 
 
 AuthServiceDep = Annotated[AuthService, Depends(get_auth_service)]
-FinesServiceDep = Annotated[FinesService, Depends(get_fines_service)]
+FineServiceDep = Annotated[FineService, Depends(get_fine_service)]
 ParkingPlaceServiceDep = Annotated[ParkingPlaceService, Depends(get_parking_place_service)]
-ParkingSessionsServiceDep = Annotated[ParkingSessionsService, Depends(get_parking_sessions_service)]
+ParkingSessionServiceDep = Annotated[ParkingSessionService, Depends(get_parking_session_service)]
 RateServiceDep = Annotated[RateService, Depends(get_rate_service)]
-ViolationTypeServiceDep = Annotated[ViolationTypeService, Depends(get_violation_types_service)]
+ViolationTypeServiceDep = Annotated[ViolationTypeService, Depends(get_violation_type_service)]

@@ -16,7 +16,7 @@ class FineResponse(BaseModel):
     issued_at: datetime
 
 
-class CreateFineRequest(BaseModel):
+class FineCreateRequest(BaseModel):
     car_number: Annotated[str, Field(max_length=16)]
 
     @field_validator("car_number", mode="before")
