@@ -31,3 +31,24 @@ class ExpiredTokenError(AuthError):
 
     def __init__(self, message: str = "Token is expired") -> None:
         super().__init__(message)
+
+
+class TokenCompromiseError(AuthError):
+    code = "TOKEN_COMPROMISE"
+
+    def __init__(self, message: str = "Token reuse detected, family revoked") -> None:
+        super().__init__(message)
+
+
+class TokenRevokedError(AuthError):
+    code = "TOKEN_REVOKED"
+
+    def __init__(self, message: str = "Token has been revoked") -> None:
+        super().__init__(message)
+
+
+class TokenStorageUnavailableError(AuthError):
+    code = "TOKEN_STORAGE_UNAVAILABLE"
+
+    def __init__(self, message: str = "Token storage is unavailable") -> None:
+        super().__init__(message)

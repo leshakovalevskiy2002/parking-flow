@@ -32,3 +32,11 @@ async def refresh_token(
     auth_service: AuthServiceDep,
 ):
     return await auth_service.refresh(refresh_token=body.refresh_token)
+
+
+@router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
+async def logout(
+    body: AuthRefreshRequest,
+    auth_service: AuthServiceDep,
+):
+    await auth_service.logout(refresh_token=body.refresh_token)

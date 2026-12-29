@@ -31,7 +31,7 @@ async def get_current_user(
         raise credentials_exception from exc
 
     try:
-        token_data = TokenData(user_id=payload.get("sub"))
+        token_data = TokenData.model_validate(payload)
     except ValidationError as exc:
         raise credentials_exception from exc
 

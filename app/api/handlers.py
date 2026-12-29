@@ -15,6 +15,9 @@ from app.domain.errors import (
     RateError,
     RateInUseError,
     RateNotExistsError,
+    TokenCompromiseError,
+    TokenRevokedError,
+    TokenStorageUnavailableError,
     TokenValidationError,
     UserError,
     ViolationTypeError,
@@ -44,8 +47,12 @@ def _get_status_code_for_rate_error(exc: RateError) -> int:
 def _get_status_code_for_auth_error(exc: AuthError) -> int:
     if isinstance(exc, (ExpiredTokenError, InvalidCredentialsError, TokenValidationError)):
         return status.HTTP_401_UNAUTHORIZED
+    if isinstance(exc, (TokenCompromiseError, TokenRevokedError)):
+        return status.HTTP_401_UNAUTHORIZED
     if isinstance(exc, InactiveUserError):
         return status.HTTP_403_FORBIDDEN
+    if isinstance(exc, TokenStorageUnavailableError):
+        return status.HTTP_503_SERVICE_UNAVAILABLE
     return status.HTTP_400_BAD_REQUEST
 
 
@@ -83,7 +90,16 @@ async def parking_session_exception_handler(
 
 async def auth_exception_handler(_request: Request, exc: AuthError) -> JSONResponse:
     headers = None
-    if isinstance(exc, (ExpiredTokenError, InvalidCredentialsError, TokenValidationError)):
+    if isinstance(
+        exc,
+        (
+            ExpiredTokenError,
+            InvalidCredentialsError,
+            TokenValidationError,
+            TokenCompromiseError,
+            TokenRevokedError,
+        ),
+    ):
         headers = {"WWW-Authenticate": "Bearer"}
 
     return JSONResponse(

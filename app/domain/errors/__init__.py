@@ -3,6 +3,9 @@ from app.domain.errors.auth import (
     ExpiredTokenError,
     InactiveUserError,
     InvalidCredentialsError,
+    TokenCompromiseError,
+    TokenRevokedError,
+    TokenStorageUnavailableError,
     TokenValidationError,
 )
 from app.domain.errors.base import DomainError
@@ -47,6 +50,9 @@ __all__ = [
     "RateError",
     "RateInUseError",
     "RateNotExistsError",
+    "TokenCompromiseError",
+    "TokenRevokedError",
+    "TokenStorageUnavailableError",
     "TokenValidationError",
     "UserAlreadyExistsError",
     "UserError",
