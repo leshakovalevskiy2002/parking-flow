@@ -33,3 +33,21 @@ class ParkingSessionStatus(StrEnum):
 class FineStatus(StrEnum):
     PAID = "PAID"
     UNPAID = "UNPAID"
+
+
+class PaymentPurpose(StrEnum):
+    PARKING_SESSION = "PARKING_SESSION"
+    FINE = "FINE"
+
+
+class PaymentStatus(StrEnum):
+    PENDING = "PENDING"
+    SUCCEEDED = "SUCCEEDED"
+    FAILED = "FAILED"
+    CANCELLED = "CANCELLED"
+    REFUNDED = "REFUNDED"
+
+
+class PaymentProvider(StrEnum):
+    INTERNAL = "INTERNAL"
+    PAYPAL = "PAYPAL"
