@@ -8,6 +8,7 @@ from app.services.auth_service import AuthService
 from app.services.fine_service import FineService
 from app.services.parking_place_service import ParkingPlaceService
 from app.services.parking_session_service import ParkingSessionService
+from app.services.payment_service import PaymentService
 from app.services.rate_service import RateService
 from app.services.violation_type_service import ViolationTypeService
 from app.uow import UnitOfWork
@@ -52,9 +53,16 @@ async def get_violation_type_service(
     return ViolationTypeService(uow)
 
 
+async def get_payment_service(
+    uow: Annotated[UnitOfWork, Depends(get_unit_of_work)],
+) -> PaymentService:
+    return PaymentService(uow)
+
+
 AuthServiceDep = Annotated[AuthService, Depends(get_auth_service)]
 FineServiceDep = Annotated[FineService, Depends(get_fine_service)]
 ParkingPlaceServiceDep = Annotated[ParkingPlaceService, Depends(get_parking_place_service)]
 ParkingSessionServiceDep = Annotated[ParkingSessionService, Depends(get_parking_session_service)]
+PaymentServiceDep = Annotated[PaymentService, Depends(get_payment_service)]
 RateServiceDep = Annotated[RateService, Depends(get_rate_service)]
 ViolationTypeServiceDep = Annotated[ViolationTypeService, Depends(get_violation_type_service)]

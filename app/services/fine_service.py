@@ -1,12 +1,11 @@
 from datetime import datetime
-from decimal import Decimal
 from uuid import UUID
 
 from asyncpg import UniqueViolationError
 from sqlalchemy.exc import IntegrityError
 
 from app.core.enums import FineStatus
-from app.domain.errors import CarIsParkedLegallyError
+from app.domain.errors import CarIsParkedLegallyError, ViolationTypeNotFoundError
 from app.models import Fine, User
 from app.uow import UnitOfWork
 
@@ -27,7 +26,18 @@ class FineService:
         if existing:
             return existing
 
-        fine_for_parked_without_session = Decimal("25.00")
+        code = "no_parking_session"
+        violation_types = await self.uow.violation_types.get_violation_types()
+        violation_types_codes = {
+            violation_type.code: violation_type for violation_type in violation_types
+        }
+
+        violation_type = violation_types_codes.get(code)
+
+        if violation_type is None:
+            raise ViolationTypeNotFoundError(code)
+
+        fine_for_parked_without_session = violation_type.amount
 
         try:
             return await self.uow.fines.create_fine(
@@ -36,6 +46,7 @@ class FineService:
                 reason="No parking session",
                 amount=fine_for_parked_without_session,
                 idempotency_key=idempotency_key,
+                violation_type_id=violation_type.id,
             )
         except IntegrityError as exc:
             await self.uow.rollback()

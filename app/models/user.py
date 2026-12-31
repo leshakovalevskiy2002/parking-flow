@@ -9,6 +9,7 @@ from app.models.base import Base
 if TYPE_CHECKING:
     from app.models.fine import Fine
     from app.models.parking_session import ParkingSession
+    from app.models.payment import Payment
 
 
 class User(Base):
@@ -33,5 +34,6 @@ class User(Base):
     user_fines: Mapped[list["Fine"]] = relationship(
         back_populates="user", foreign_keys="Fine.user_id"
     )
+    payments: Mapped[list["Payment"]] = relationship(back_populates="user")
 
     __table_args__ = (UniqueConstraint("email", name="uq_user_email"),)
