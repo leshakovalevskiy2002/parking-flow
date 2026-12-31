@@ -10,6 +10,16 @@ class FineRepository:
     def __init__(self, session):
         self.session = session
 
+    async def get_by_id(self, fine_id: UUID) -> Fine | None:
+        query = select(Fine).where(Fine.id == fine_id)
+        result = await self.session.scalars(query)
+        return result.one_or_none()
+
+    async def lock_by_id(self, fine_id: UUID) -> Fine | None:
+        query = select(Fine).where(Fine.id == fine_id).with_for_update()
+        result = await self.session.scalars(query)
+        return result.one_or_none()
+
     async def create_fine(
         self,
         car_number: str,
@@ -17,6 +27,7 @@ class FineRepository:
         reason: str,
         amount: Decimal,
         idempotency_key: str,
+        violation_type_id: UUID,
     ) -> Fine:
         fine = Fine(
             car_number=car_number,
@@ -24,6 +35,7 @@ class FineRepository:
             amount=amount,
             issued_by_id=inspector_id,
             idempotency_key=idempotency_key,
+            violation_type_id=violation_type_id,
         )
         self.session.add(fine)
         await self.session.flush()

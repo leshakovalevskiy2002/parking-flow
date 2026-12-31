@@ -22,6 +22,15 @@ from app.domain.errors.parking_session import (
     NoFreePlaceError,
     ParkingSessionError,
 )
+from app.domain.errors.payment import (
+    FineAlreadyPaidError,
+    ParkingSessionAlreadyPaidError,
+    ParkingSessionNotFinishedError,
+    PaymentAlreadyExistsError,
+    PaymentError,
+    PaymentTargetNotFoundError,
+    PaymentTargetNotPayableError,
+)
 from app.domain.errors.rate import (
     RateAlreadyExistsError,
     RateError,
@@ -38,6 +47,7 @@ __all__ = [
     "CarNotParkedError",
     "DomainError",
     "ExpiredTokenError",
+    "FineAlreadyPaidError",
     "InactiveUserError",
     "InvalidCredentialsError",
     "NoFreePlaceError",
@@ -45,7 +55,13 @@ __all__ = [
     "ParkingPlaceError",
     "ParkingPlaceIsOccupiedError",
     "ParkingPlaceNotExistsError",
+    "ParkingSessionAlreadyPaidError",
     "ParkingSessionError",
+    "ParkingSessionNotFinishedError",
+    "PaymentAlreadyExistsError",
+    "PaymentError",
+    "PaymentTargetNotFoundError",
+    "PaymentTargetNotPayableError",
     "RateAlreadyExistsError",
     "RateError",
     "RateInUseError",

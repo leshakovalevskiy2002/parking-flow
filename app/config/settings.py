@@ -1,7 +1,7 @@
 from functools import cached_property, lru_cache
 from urllib.parse import quote
 
-from pydantic import SecretStr
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
@@ -52,6 +52,20 @@ class RedisSettings(BaseSettings):
         return f"redis://:{password}@{self.host}:{self.port}/{self.db}"
 
 
+class AppSettings(BaseSettings):
+    default_currency: str = "USD"
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    @field_validator("default_currency")
+    @classmethod
+    def validate_currency(cls, currency: str) -> str:
+        code = currency.strip().upper()
+        if len(code) != 3 or not code.isalpha():
+            raise ValueError("Currency must be a 3-letter code")
+        return code
+
+
 @lru_cache
 def get_database_settings() -> DatabaseSettings:
     return DatabaseSettings()
@@ -65,6 +79,11 @@ def get_jwt_settings() -> JWTSettings:
 @lru_cache
 def get_redis_settings() -> RedisSettings:
     return RedisSettings()
+
+
+@lru_cache
+def get_app_settings() -> AppSettings:
+    return AppSettings()
 
 
 jwt_settings = get_jwt_settings()
@@ -88,3 +107,6 @@ def create_redis() -> Redis:
         socket_timeout=2,
         socket_connect_timeout=2,
     )
+
+
+app_settings = get_app_settings()

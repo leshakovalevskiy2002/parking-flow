@@ -64,6 +64,16 @@ class ParkingSessionRepository:
         result = await self.session.execute(query)
         return result.rowcount == 1  # type: ignore
 
+    async def get_by_id(self, session_id: UUID) -> ParkingSession | None:
+        query = select(ParkingSession).where(ParkingSession.id == session_id)
+        result = await self.session.scalars(query)
+        return result.one_or_none()
+
+    async def lock_by_id(self, session_id: UUID) -> ParkingSession | None:
+        query = select(ParkingSession).where(ParkingSession.id == session_id).with_for_update()
+        result = await self.session.scalars(query)
+        return result.one_or_none()
+
     async def get_paginated(
         self,
         filters: list[ColumnElement[bool]],

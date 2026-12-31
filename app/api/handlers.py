@@ -11,6 +11,9 @@ from app.domain.errors import (
     ParkingPlaceIsOccupiedError,
     ParkingPlaceNotExistsError,
     ParkingSessionError,
+    PaymentError,
+    PaymentTargetNotFoundError,
+    PaymentTargetNotPayableError,
     RateAlreadyExistsError,
     RateError,
     RateInUseError,
@@ -53,6 +56,14 @@ def _get_status_code_for_auth_error(exc: AuthError) -> int:
         return status.HTTP_403_FORBIDDEN
     if isinstance(exc, TokenStorageUnavailableError):
         return status.HTTP_503_SERVICE_UNAVAILABLE
+    return status.HTTP_400_BAD_REQUEST
+
+
+def _get_status_code_for_payment_error(exc: PaymentError) -> int:
+    if isinstance(exc, PaymentTargetNotFoundError):
+        return status.HTTP_404_NOT_FOUND
+    if isinstance(exc, PaymentTargetNotPayableError):
+        return status.HTTP_409_CONFLICT
     return status.HTTP_400_BAD_REQUEST
 
 
@@ -114,5 +125,12 @@ async def violation_type_exception_handler(
 ) -> JSONResponse:
     return JSONResponse(
         status_code=status.HTTP_404_NOT_FOUND,
+        content={"detail": str(exc)},
+    )
+
+
+async def payment_exception_handler(_request: Request, exc: PaymentError) -> JSONResponse:
+    return JSONResponse(
+        status_code=_get_status_code_for_payment_error(exc),
         content={"detail": str(exc)},
     )
