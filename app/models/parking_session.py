@@ -39,6 +39,7 @@ class ParkingSession(Base):
     end_time: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     total_cost: Mapped[Decimal | None] = mapped_column(Numeric(12, 2))
+    currency: Mapped[str] = mapped_column(String(3), default="USD", server_default=text("'USD'"))
     status: Mapped[ParkingSessionStatus] = mapped_column(
         Enum(ParkingSessionStatus, name="parking_session_status_enum"),
         server_default=ParkingSessionStatus.ACTIVE.value,

@@ -29,6 +29,7 @@ class Payment(Base):
     )
     target_id: Mapped[UUID] = mapped_column()
     amount: Mapped[Decimal] = mapped_column(Numeric(12, 2))
+    currency: Mapped[str] = mapped_column(String(3), default="USD", server_default=text("'USD'"))
     status: Mapped[PaymentStatus] = mapped_column(
         Enum(PaymentStatus, name="payment_status_enum"),
         server_default=PaymentStatus.PENDING.value,
